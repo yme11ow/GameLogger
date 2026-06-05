@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  steam_app_id: MyString
+  cover_image_url: MyString
+  platform: MyString
+
+two:
+  title: MyString
+  steam_app_id: MyString
+  cover_image_url: MyString
+  platform: MyString

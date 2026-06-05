@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  game: one
+  playtime_minutes: 1
+  status: 1
+  rating: 1
+  review: MyText
+  source: MyString
+
+two:
+  user: two
+  game: two
+  playtime_minutes: 1
+  status: 1
+  rating: 1
+  review: MyText
+  source: MyString

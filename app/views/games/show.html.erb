@@ -1,0 +1,40 @@
+<h1><%= @game.title %></h1>
+
+<div style="display: flex; gap: 20px;">
+    <div>
+        <%= image_tag @game.library_image_url %>
+    </div>
+
+    <div>
+        <% hours = @user_game.playtime_minutes / 60 %>
+        <% minutes = @user_game.playtime_minutes % 60 %>
+        <p><%= hours %>h <%= minutes %>m played</p>
+
+        <%= form_with model: @user_game, url: game_path(@game), method: :patch do |f| %>
+        <%= f.select :status, [["Backlog", "backlog"], ["Playing", "playing"], ["Completed", "completed"], ["Dropped", "dropped"], ["Want to play", "want_to_play"]], {}, { } %>
+            <div class="star-rating">
+                <% [1,2,3,4,5].each do |star| %>
+                <span class="star <%= 'filled' if @user_game.rating && @user_game.rating >= star %>"
+                    onclick="setRating(<%= star %>)">★</span>
+                <% end %>
+            </div>
+            <%= f.hidden_field :rating, id: "rating_value", value: @user_game.rating %>
+            <%= f.text_area :review, placeholder: "Write your review here." %>
+            <%= f.submit "Save" %>
+    <% end %>
+    </div>
+</div>
+
+<script>
+  function setRating(value) {
+    document.getElementById('rating_value').value = value;
+    document.querySelectorAll('.star').forEach(function(star, index) {
+      star.classList.toggle('filled', index < value);
+    });
+  }
+</script>
+
+<style>
+  .star { font-size: 2rem; cursor: pointer; color: lightgray; }
+  .star.filled { color: gold; }
+</style>

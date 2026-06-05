@@ -1,0 +1,15 @@
+<h1>Settings</h1>
+
+<h2>Steam Integration</h2>
+<p>Enter your Steam ID to sync your game library. Your Steam profile and game library must be set to <strong>Public</strong> in Steam privacy settings.</p>
+
+<%= form_with url: settings_update_path, method: :patch do |f| %>
+    <div>
+        <%= f.label :steam_id, "Steam ID" %>
+        <%= f.text_field :steam_id, value: current_user.steam_id, placeholder: "e.g. 76561198012345678" %>
+    </div>
+    <%= f.submit "Save" %>
+<% end %>
+
+<h2>Sync Library</h2>
+<%= button_to "Sync Steam Library", sync_steam_path, method: :post %>

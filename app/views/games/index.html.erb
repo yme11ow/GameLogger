@@ -1,0 +1,9 @@
+<h1>My Library</h1>
+<p><%= @games.count %> games</p>
+
+<% @games.each do |game| %>
+    <div>
+        <img src="<%= game.cover_image_url %>" alt="<%= game.title %>">
+        <%= link_to game.title, game_path(game) %>
+    </div>
+<% end %>
