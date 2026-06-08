@@ -9,6 +9,8 @@
         <% hours = @user_game.playtime_minutes / 60 %>
         <% minutes = @user_game.playtime_minutes % 60 %>
         <p><%= hours %>h <%= minutes %>m played</p>
+        <p>Synced from: <%= @user_game.source&.capitalize %></p>
+        <p>Last updated: <%= @user_game.updated_at.strftime("%B %d, %Y") %></p>
 
         <%= form_with model: @user_game, url: game_path(@game), method: :patch do |f| %>
         <%= f.select :status, [["Backlog", "backlog"], ["Playing", "playing"], ["Completed", "completed"], ["Dropped", "dropped"], ["Want to play", "want_to_play"]], {}, { } %>

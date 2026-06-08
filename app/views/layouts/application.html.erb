@@ -24,8 +24,26 @@
   </head>
 
   <body>
-    <p class="notice"><%= notice %></p>
-    <p class="alert"><%= alert %></p>
-    <%= yield %>
-  </body>
+  <nav style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background: #1a1a2e;">
+    <% unless current_page?(root_path)%>
+      <%= link_to "Gamelogger", root_path, style: "color: white; font-size: 1.5rem; text-decoration: none; font-weight: bold;" %>
+    <% end %>
+
+    <div style="display: flex; gap: 20px; align-items: center; margin-left: auto">
+      <% if user_signed_in? %>
+        <%= link_to "My Library", games_path, style: "color: white; text-decoration: none;" %>
+        <%= link_to "Settings", settings_show_path, style: "color: white; text-decoration: none;" %>
+        <%= button_to "Sign Out", destroy_user_session_path, method: :delete, style: "background: none; border: none; color: white; cursor: pointer; font-size: 1rem; font-family: inherit;" %>
+      <% else %>
+        <%= link_to "Sign In", new_user_session_path, style: "color: white; text-decoration: none;" %>
+        <%= link_to "Sign Up", new_user_registration_path, style: "color: white; text-decoration: none;" %>
+      <% end %>
+    </div>
+  </nav>
+
+  <p class="notice"><%= notice %></p>
+  <p class="alert"><%= alert %></p>
+
+  <%= yield %>
+</body>
 </html>

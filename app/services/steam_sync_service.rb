@@ -20,12 +20,12 @@ class SteamSyncService
         g.platform = "steam"
       end
 
-      UserGame.find_or_create_by(user: @user, game: game) do |ug|
-        ug.playtime_minutes = data["playtime_forever"]
-        ug.source = "steam"
-        ug.status = :backlog
+      user_game = UserGame.find_or_initialize_by(user: @user, game: game)
+      user_game.playtime_minutes = data["playtime_forever"]
+      user_game.source = "Steam"
+      user_game.status = :backlog if user_game.new_record?
+      user_game.save!
       end
-    end
 
     raw_games.count
   end

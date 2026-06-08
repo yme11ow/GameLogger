@@ -6,6 +6,10 @@ class Game < ApplicationRecord
   validates :steam_app_id, uniqueness: true, allow_nil: true
 
   def library_image_url
-    "https://steamcdn-a.akamaihd.net/steam/apps/#{steam_app_id}/library_600x900.jpg"
+    if steam_app_id.present?
+      "https://steamcdn-a.akamaihd.net/steam/apps/#{steam_app_id}/library_600x900.jpg"
+    else
+      "https://placehold.co/600x900?text=No+Image"
+    end
   end
 end

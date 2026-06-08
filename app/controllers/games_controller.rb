@@ -1,7 +1,7 @@
 class GamesController < ApplicationController
   before_action :authenticate_user!
   def index
-    @games = current_user.games.order(:title)
+    @user_games = current_user.user_games.includes(:game).order("games.title")
   end
 
   def show
