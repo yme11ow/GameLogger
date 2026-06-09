@@ -1,42 +1,61 @@
-<h1><%= @game.title %></h1>
+<h1 class="text-4xl font-bold mb-6"><%= @game.title %></h1>
 
-<div style="display: flex; gap: 20px;">
-    <div>
-        <%= image_tag @game.library_image_url %>
+<div class="flex gap-8">
+  <div class="w-72 shrink-0">
+    <%= image_tag @game.library_image_url, class: "w-full rounded-lg" %>
+  </div>
+
+  <div class="flex-1">
+    <div class="flex flex-wrap gap-4 text-sm text-gray-400 mb-6">
+      <% hours = @user_game.playtime_minutes / 60 %>
+      <% minutes = @user_game.playtime_minutes % 60 %>
+      <span><strong class="text-gray-200"><%= hours %>h <%= minutes %>m</strong> played</span>
+      <span>•</span>
+      <span>via <strong class="text-gray-200"><%= @user_game.source&.capitalize %></strong></span>
+      <span>•</span>
+      <span>updated <%= time_ago_in_words(@user_game.updated_at) %> ago</span>
     </div>
 
-    <div>
-        <% hours = @user_game.playtime_minutes / 60 %>
-        <% minutes = @user_game.playtime_minutes % 60 %>
-        <p><%= hours %>h <%= minutes %>m played</p>
-        <p>Synced from: <%= @user_game.source&.capitalize %></p>
-        <p>Last updated: <%= @user_game.updated_at.strftime("%B %d, %Y") %></p>
+    <%= form_with model: @user_game, url: game_path(@game), method: :patch do |f| %>
+      <div class="flex flex-col gap-4">
+        <div>
+          <label class="text-sm text-gray-400 mb-1 block">Status</label>
+          <%= f.select :status, [["Backlog", "backlog"], ["Playing", "playing"], ["Completed", "completed"], ["Dropped", "dropped"], ["Want to play", "want_to_play"]], {}, { class: "bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-2 w-full" } %>
+        </div>
 
-        <%= form_with model: @user_game, url: game_path(@game), method: :patch do |f| %>
-        <%= f.select :status, [["Backlog", "backlog"], ["Playing", "playing"], ["Completed", "completed"], ["Dropped", "dropped"], ["Want to play", "want_to_play"]], {}, { } %>
-            <div class="star-rating">
-                <% [1,2,3,4,5].each do |star| %>
-                <span class="star <%= 'filled' if @user_game.rating && @user_game.rating >= star %>"
+        <div>
+          <label class="text-sm text-gray-400 mb-1 block">Your Rating</label>
+          <div class="flex gap-1">
+            <% [1,2,3,4,5].each do |star| %>
+              <span class="star text-3xl cursor-pointer text-gray-600 hover:text-yellow-400 <%= 'text-yellow-400' if @user_game.rating && @user_game.rating >= star %>"
                     onclick="setRating(<%= star %>)">★</span>
-                <% end %>
-            </div>
-            <%= f.hidden_field :rating, id: "rating_value", value: @user_game.rating %>
-            <%= f.text_area :review, placeholder: "Write your review here." %>
-            <%= f.submit "Save" %>
+            <% end %>
+          </div>
+          <%= f.hidden_field :rating, id: "rating_value", value: @user_game.rating %>
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-400 mb-1 block">Review</label>
+          <%= f.text_area :review, placeholder: "Write your review here.", class: "bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-2 w-full h-32" %>
+        </div>
+
+        <%= f.submit "Save", class: "bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-2 rounded-lg font-medium cursor-pointer" %>
+      </div>
     <% end %>
-    </div>
+  </div>
 </div>
 
 <script>
   function setRating(value) {
     document.getElementById('rating_value').value = value;
     document.querySelectorAll('.star').forEach(function(star, index) {
-      star.classList.toggle('filled', index < value);
+      if (index < value) {
+        star.classList.add('text-yellow-400');
+        star.classList.remove('text-gray-600');
+      } else {
+        star.classList.remove('text-yellow-400');
+        star.classList.add('text-gray-600');
+      }
     });
   }
 </script>
-
-<style>
-  .star { font-size: 2rem; cursor: pointer; color: lightgray; }
-  .star.filled { color: gold; }
-</style>

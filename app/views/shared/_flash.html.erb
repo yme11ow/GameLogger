@@ -1,0 +1,26 @@
+<% if flash.any? %>
+  <div class="space-y-3 mb-6">
+
+    <% flash.each do |type, message| %>
+      <% next if message.blank? %>
+
+      <% if type == "alert" %>
+        <div class="rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200">
+          <%= message %>
+        </div>
+
+      <% elsif type == "notice" %>
+        <div class="rounded-lg border border-green-500/30 bg-green-500/10 p-4 text-sm text-green-200">
+          <%= message %>
+        </div>
+
+      <% else %>
+        <div class="rounded-lg border border-gray-700 bg-gray-800 p-4 text-sm text-gray-200">
+          <%= message %>
+        </div>
+      <% end %>
+
+    <% end %>
+
+  </div>
+<% end %>

@@ -24,26 +24,25 @@
   </head>
 
   <body>
-  <nav style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background: #1a1a2e;">
-    <% unless current_page?(root_path)%>
-      <%= link_to "Gamelogger", root_path, style: "color: white; font-size: 1.5rem; text-decoration: none; font-weight: bold;" %>
+  <nav class="flex justify-between items-center px-6 py-4 bg-gray-950">
+  <% unless current_page?(root_path) %>
+    <%= link_to "Gamelogger", root_path, class: "text-white text-2xl font-bold no-underline" %>
+  <% end %>
+
+  <div class="flex gap-6 items-center ml-auto">
+    <% if user_signed_in? %>
+      <%= link_to "My Library", games_path, class: "text-gray-300 hover:text-white" %>
+      <%= link_to "Settings", settings_show_path, class: "text-gray-300 hover:text-white" %>
+      <%= button_to "Sign Out", destroy_user_session_path, method: :delete, class: "bg-transparent border-0 text-gray-300 hover:text-white cursor-pointer text-base font-sans" %>
+    <% else %>
+      <%= link_to "Sign In", new_user_session_path, class: "border border-gray-700 hover:bg-gray-800 px-4 py-2 rounded-lg text-gray-300" %>
+      <%= link_to "Sign Up", new_user_registration_path, class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg" %>
     <% end %>
+  </div>
+</nav>
 
-    <div style="display: flex; gap: 20px; align-items: center; margin-left: auto">
-      <% if user_signed_in? %>
-        <%= link_to "My Library", games_path, style: "color: white; text-decoration: none;" %>
-        <%= link_to "Settings", settings_show_path, style: "color: white; text-decoration: none;" %>
-        <%= button_to "Sign Out", destroy_user_session_path, method: :delete, style: "background: none; border: none; color: white; cursor: pointer; font-size: 1rem; font-family: inherit;" %>
-      <% else %>
-        <%= link_to "Sign In", new_user_session_path, style: "color: white; text-decoration: none;" %>
-        <%= link_to "Sign Up", new_user_registration_path, style: "color: white; text-decoration: none;" %>
-      <% end %>
-    </div>
-  </nav>
-
-  <p class="notice"><%= notice %></p>
-  <p class="alert"><%= alert %></p>
-
-  <%= yield %>
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    <%= yield %>
+  </main>
 </body>
 </html>

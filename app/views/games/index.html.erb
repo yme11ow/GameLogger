@@ -1,19 +1,39 @@
-<h1>My Library</h1>
-<p><%= @user_games.count %> games</p>
+  <h1 class="text-3xl font-bold mb-2">My Library</h1>
+  <p class="text-gray-400 mb-6"><%= @user_games.count %> games</p>
 
-<% @user_games.each do |user_game| %>
-    <div>
-        <%= link_to game_path(user_game.game) do %>
-            <%= image_tag user_game.game.cover_image_url, alt: user_game.game.title %>
-        <% end %>
-        <%= link_to user_game.game.title, game_path(user_game.game) %>
-        <p><%= user_game.status&.humanize %></p>
-        <p>
+  <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+    <% @user_games.each do |user_game| %>
+
+      <%= link_to game_path(user_game.game),
+          class: "group relative block rounded-lg overflow-hidden bg-gray-900" do %>
+
+        <%= image_tag user_game.game.library_image_url,
+            alt: user_game.game.title,
+            class: "w-full h-70 object-cover transition-transform duration-200 group-hover:scale-105" %>
+
+        <div class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-center items-center text-center p-4">
+
+          <h3 class="font-semibold mb-2">
+            <%= user_game.game.title %>
+          </h3>
+
+          <p class="text-sm text-gray-300 mb-2">
+            <%= user_game.status&.humanize || "No Status" %>
+          </p>
+
+          <p class="text-yellow-400">
             <% if user_game.rating %>
-                <%= "★" * user_game.rating %><%= "☆" * (5 - user_game.rating) %>
+              <%= "★" * user_game.rating %><%= "☆" * (5 - user_game.rating) %>
             <% else %>
-                Not Rated
+              Not Rated
             <% end %>
-        </p>
-    </div>
-<% end %>
+          </p>
+
+        </div>
+
+      <% end %>
+
+    <% end %>
+  </div>
+
+</div>
