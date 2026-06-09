@@ -2,7 +2,7 @@ Rails.application.routes.draw do
   get "games/index"
   get "games/show"
   get "home/index"
-  devise_for :users
+  devise_for :users, controllers: { confirmations: "users/confirmations", registrations: "users/registrations" }
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -23,4 +23,6 @@ Rails.application.routes.draw do
   post "/sync/steam", to: "syncs#steam", as: :sync_steam
 
   resources :games, only: [ :index, :show, :update ]
+
+  mount LetterOpenerWeb::Engine, at: "/letter_opener" if Rails.env.development?
 end

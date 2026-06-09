@@ -68,3 +68,7 @@ end
 gem "devise", "~> 5.0"
 
 gem "tailwindcss-rails", "~> 4.4"
+
+gem "letter_opener", group: :development
+
+gem "letter_opener_web", "~> 3.0"
