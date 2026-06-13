@@ -74,3 +74,5 @@ gem "letter_opener", group: :development
 gem "letter_opener_web", "~> 3.0"
 
 gem "pg"
+
+gem "resend", "~> 1.3"
