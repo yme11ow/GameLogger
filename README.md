@@ -1,5 +1,12 @@
 # Gamelogger
 
+<table>
+  <tr>
+    <td><img src="docs/library_screenshot.png" alt="Library view" /></td>
+    <td><img src="docs/game_view_screenshot.png" alt="Game detail view" /></td>
+  </tr>
+</table>
+
 A full-stack game library tracker built with Ruby on Rails 8. Gamelogger automatically syncs your Steam library, tracks playtime, and lets you rate, review, and organize your backlog. No manual game entry required.
 
 **Live site:** [gamelogger.net](https://gamelogger.net)
