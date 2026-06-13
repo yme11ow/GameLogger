@@ -75,7 +75,7 @@ A user's Steam profile and game library must be set to **Public** for sync to wo
 
 ```bash
 git clone https://github.com/yme11ow/GameLogger.git 
-cd gamelogger
+cd GameLogger
 bundle install
 rails db:migrate
 ```
