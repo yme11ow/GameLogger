@@ -75,4 +75,4 @@ gem "letter_opener_web", "~> 3.0"
 
 gem "pg"
 
-gem "resend", "~> 1.3"
+gem "resend", "~> 1.6"
